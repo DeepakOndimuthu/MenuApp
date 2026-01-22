@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
+    alias (libs.plugins.dagger.hilt)
 }
 
 android {
@@ -53,6 +55,9 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    //Hilt for Dependency Injection
+    implementation(libs.dagger.hilt.android)
+    ksp(libs.hilt.compiler)
     // Navigation
     implementation(libs.androidx.navigation.compose)
     // ViewModel and LiveData for Compose
