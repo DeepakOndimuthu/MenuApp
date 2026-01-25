@@ -5,14 +5,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.menuapp.data.remote.MenuApi
 import com.example.menuapp.data.repository.MenuRepository
 import com.example.menuapp.util.ResultState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import jakarta.inject.Inject
 import kotlinx.coroutines.launch
 
-class HomeViewModel : ViewModel() {
-
-    private val repository = MenuRepository(MenuApi())
+@HiltViewModel
+class HomeViewModel @Inject constructor(
+    private val repository: MenuRepository
+) : ViewModel() {
 
     var uiState by mutableStateOf<ResultState>(ResultState.Loading)
         private set
@@ -26,7 +28,7 @@ class HomeViewModel : ViewModel() {
             try {
                 uiState = ResultState.Success(repository.getMenuItems())
             } catch (e: Exception) {
-                uiState = ResultState.Error("Something went wrong")
+                uiState = ResultState.Error(e.message ?: "Network error")
             }
         }
     }

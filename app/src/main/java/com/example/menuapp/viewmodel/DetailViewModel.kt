@@ -5,13 +5,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.menuapp.data.remote.MenuApi
 import com.example.menuapp.data.repository.MenuRepository
 import com.example.menuapp.util.DetailUiState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import jakarta.inject.Inject
 import kotlinx.coroutines.launch
 
-class DetailViewModel(
-    private val repository: MenuRepository = MenuRepository(MenuApi())
+@HiltViewModel
+class DetailViewModel @Inject constructor(
+    private val repository: MenuRepository
 ) : ViewModel() {
 
     var uiState by mutableStateOf<DetailUiState>(DetailUiState.Loading)
@@ -32,3 +34,4 @@ class DetailViewModel(
         }
     }
 }
+

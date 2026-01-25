@@ -58,6 +58,8 @@ dependencies {
     //Hilt for Dependency Injection
     implementation(libs.dagger.hilt.android)
     ksp(libs.hilt.compiler)
+    // Hilt Navigation
+    implementation(libs.androidx.hilt.navigation.compose)
     // Navigation
     implementation(libs.androidx.navigation.compose)
     // ViewModel and LiveData for Compose
