@@ -69,6 +69,7 @@ dependencies {
     implementation(libs.converter.gson)
     // Coil (image)
     implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
     // Material Icons
     implementation(libs.androidx.compose.material.icons.extended)
 
