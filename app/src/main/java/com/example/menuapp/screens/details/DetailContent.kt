@@ -1,7 +1,5 @@
 package com.example.menuapp.screens.details
 
-import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -13,7 +11,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -28,75 +25,58 @@ fun DetailContent(item: MenuItem) {
 
     val context = LocalContext.current
 
-    Scaffold(
-        bottomBar = {
+    Column(
+        modifier = Modifier
+            .padding(12.dp)
+            .fillMaxSize()
+    ) {
 
-            // BOTTOM BUTTON
-            Button(
-                onClick = {
-                    Toast.makeText(
-                        context,
-                        "Message sent",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
-            ) {
-                Text("Contact / Send Mail")
-            }
-        }
-    ) { padding ->
-
-        Column(
-            modifier = Modifier
-                .padding(padding)
-                .padding(12.dp)
-                .fillMaxSize()
+        Card(
+            shape = MaterialTheme.shapes.large,
+            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+            modifier = Modifier.fillMaxWidth()
         ) {
 
-            Card(
-                shape = MaterialTheme.shapes.large,
-                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surface
+            Column {
+
+                AsyncImage(
+                    model = item.imageUrl,
+                    contentDescription = item.title,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(220.dp),
+                    contentScale = ContentScale.Crop
                 )
-            ) {
 
-                Column {
+                Column(
+                    modifier = Modifier.padding(16.dp)
+                ) {
 
-                    // IMAGE HEADER
-                    AsyncImage(
-                        model = item.imageUrl,
-                        contentDescription = item.title,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(220.dp),
-                            contentScale = ContentScale.Crop
+                    Text(
+                        text = item.title,
+                        style = MaterialTheme.typography.headlineSmall
                     )
 
-                    Column(
-                        modifier = Modifier.padding(16.dp)
-                    ) {
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                        // TITLE
-                        Text(
-                            text = item.title,
-                            style = MaterialTheme.typography.headlineSmall
-                        )
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        // DESCRIPTION
-                        Text(
-                            text = item.description,
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                    }
+                    Text(
+                        text = item.description,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
                 }
             }
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = {
+                Toast.makeText(context, "Message sent", Toast.LENGTH_SHORT).show()
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Contact / Send Mail")
+        }
     }
 }
+

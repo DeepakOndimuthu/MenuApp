@@ -39,6 +39,9 @@ fun HomeScreen(navController: NavController) {
                 items(state.data) { item ->
                     MenuItemCard(item) {
                         navController.navigate(Screen.Detail.passId(item.id))
+                        navController.currentBackStackEntry
+                            ?.savedStateHandle
+                            ?.set("title", item.title)
                     }
                 }
             }
